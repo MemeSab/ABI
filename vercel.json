@@ -16,7 +16,10 @@
     },
     {
       "src": "/podcast-preview",
-      "dest": "/podcast-preview.html"
+      "status": 301,
+      "headers": {
+        "Location": "/podcast"
+      }
     },
     {
       "src": "/brand-suite",
