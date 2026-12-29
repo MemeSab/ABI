@@ -472,10 +472,10 @@
                         </div>
                     </div>
 
-                    <!-- Waitlist Form Container -->
+                    <!-- Podcast Updates Signup Form Container -->
                     <div class="podcast-form-box">
-                        <h3 class="podcast-form-title">Join the Podcast Waitlist</h3>
-                        <p class="podcast-form-subtitle">Loved this conversation? Be the first to know when the full series drops and receive exclusive subscriber wellness guides.</p>
+                        <h3 class="podcast-form-title">Never Miss a New Episode</h3>
+                        <p class="podcast-form-subtitle">Enjoying the conversations? Sign up to be the first to know when new episodes drop, plus receive occasional habit tips and subscriber wellness guides.</p>
                         
                         <form id="podcast-waitlist-form" class="podcast-waitlist-form">
                             <!-- Honeypot Spam Protection -->
@@ -495,16 +495,16 @@
                             </div>
                             <div class="form-consent">
                                 <input type="checkbox" id="waitlist-consent" name="consent" required>
-                                <label for="waitlist-consent">I consent to receiving podcast updates and occasional habit encouragement from Abigail Stocks. I can unsubscribe at any time.</label>
+                                <label for="waitlist-consent">I consent to receiving new podcast episode notifications and occasional habit encouragement from Abigail Stocks. I can unsubscribe at any time.</label>
                             </div>
-                            <button type="submit" class="btn btn-primary btn-block">Notify Me</button>
+                            <button type="submit" class="btn btn-primary btn-block">Notify Me of New Episodes</button>
                         </form>
                         
                         <div id="waitlist-success" class="form-success" aria-hidden="true">
                             <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                             <div>
                                 <h4>You're on the list!</h4>
-                                <p>Thank you. We will send you an email as soon as our first episode goes live. Keep striving!</p>
+                                <p>Thank you for subscribing! We'll email you whenever a new episode drops, along with occasional habit tips and wellness guides. Keep striving!</p>
                             </div>
                         </div>
                     </div>
@@ -633,11 +633,11 @@
                 const clientName = name ? name.trim() : 'there';
                 return `Hi ${clientName},
 
-Thank you for joining the waitlist for The Strive Podcast with Abigail Stocks!
+Thank you for subscribing to The Strive Podcast with Abigail Stocks!
 
-You'll be the first to know as soon as full episodes drop, plus you'll receive exclusive subscriber guides and candid conversations on habits, fitness, and mindset.
+You'll be the first to know whenever a new episode drops, plus you'll receive occasional habit tips and exclusive subscriber wellness guides.
 
-In the meantime, you can listen to the preview audio and watch chapter clips anytime here:
+You can catch up on all live episodes and watch chapter highlights anytime here:
 https://abigailstocks.com/podcast
 
 Warmly,
@@ -674,7 +674,7 @@ https://abigailstocks.com`;
                         body: JSON.stringify({
                             name: name,
                             email: email,
-                            _subject: "New Strive Podcast Waitlist Signup",
+                            _subject: "New Strive Podcast Episode Updates Subscriber",
                             _autoresponse: getWaitlistEmailContent(name),
                             _cc: "hello@abigailstocks.com"
                         })

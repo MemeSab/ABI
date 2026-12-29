@@ -329,14 +329,16 @@ https://abigailstocks.com`;
 
         } else if (type === 'waitlist') {
             headerTag = 'The Strive Podcast';
-            subject = "You're on the list! - The Strive Podcast with Abigail Stocks";
+            subject = "You're subscribed! - The Strive Podcast with Abigail Stocks";
             emailTitle = `Hi ${clientName},`;
 
             textContent = `Hi ${clientName},
 
-Thank you for joining the waitlist for The Strive Podcast with Abigail Stocks!
+Thank you for subscribing to The Strive Podcast with Abigail Stocks!
 
-You'll be the first to know as soon as full episodes drop. In the meantime, listen to the preview audio at https://abigailstocks.com/podcast.
+You'll be the first to know whenever a new episode drops, along with occasional habit tips and subscriber wellness guides.
+
+Catch up on all live episodes and video highlights anytime at https://abigailstocks.com/podcast.
 
 Warmly,
 Abigail Stocks
@@ -344,9 +346,9 @@ Habit & Mindset Coach
 https://abigailstocks.com`;
 
             bodyHtml = `
-<p style="margin-top: 0;">Thank you for joining the waitlist for <strong>The Strive Podcast</strong>! You'll be the first to receive updates when full episodes launch, along with exclusive subscriber habit guides.</p>
+<p style="margin-top: 0;">Thank you for subscribing to <strong>The Strive Podcast</strong>! You'll be the first to receive an email whenever a new episode drops, along with occasional habit tips and exclusive subscriber wellness guides.</p>
 <div style="margin: 22px 0;">
-  <a href="https://abigailstocks.com/podcast" style="display: inline-block; background-color: #3F4B3C; color: #FFFFFF; font-weight: 600; font-size: 14px; text-decoration: none; padding: 11px 22px; border-radius: 8px;">Listen to Preview Episode &rarr;</a>
+  <a href="https://abigailstocks.com/podcast" style="display: inline-block; background-color: #3F4B3C; color: #FFFFFF; font-weight: 600; font-size: 14px; text-decoration: none; padding: 11px 22px; border-radius: 8px;">Listen to Latest Episodes &rarr;</a>
 </div>`;
         }
 
