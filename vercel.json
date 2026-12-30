@@ -6,11 +6,5 @@
       "destination": "/podcast",
       "permanent": true
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/campaign-studio",
-      "destination": "/email-preview-ep3.html"
-    }
   ]
 }
