@@ -15,6 +15,10 @@
       "dest": "/podcast.html"
     },
     {
+      "src": "/podcast-ep3-preview",
+      "dest": "/podcast-ep3-preview.html"
+    },
+    {
       "src": "/podcast-preview",
       "status": 301,
       "headers": {
