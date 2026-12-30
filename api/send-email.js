@@ -383,6 +383,37 @@ https://abigailstocks.com`;
             return res.status(response.status).json({ success: false, error: data.message || 'Error sending email.' });
         }
 
+        // Automatically save podcast & free-resource subscribers to Resend Contacts (+ Segment if configured)
+        const segmentId = process.env.RESEND_SEGMENT_ID || process.env.RESEND_AUDIENCE_ID;
+        if (type === 'waitlist' || type === 'resource') {
+            try {
+                const contactPayload = {
+                    email: email.trim(),
+                    unsubscribed: false
+                };
+                if (name && name.trim()) {
+                    contactPayload.first_name = name.trim();
+                }
+                if (segmentId) {
+                    contactPayload.segments = [{ id: segmentId.trim() }];
+                }
+                const contactRes = await fetch('https://api.resend.com/contacts', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${apiKey}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(contactPayload)
+                });
+                if (!contactRes.ok) {
+                    const contactErr = await contactRes.json().catch(() => ({}));
+                    console.warn('Resend Contact sync notice:', contactErr);
+                }
+            } catch (syncErr) {
+                console.warn('Resend Contact sync skipped:', syncErr);
+            }
+        }
+
         return res.status(200).json({ success: true, data });
     } catch (err) {
         console.error('Unexpected serverless function error:', err);
