@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Campaign Studio — Strive Podcast | Abigail Stocks Coaching</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo-monogram-as.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FAF7F2;
+            --white: #FFFFFF;
+            --sage-dark: #3F4B3C;
+            --sage: #8EA395;
+            --sage-light: #EDF2EC;
+            --rose: #A5736C;
+            --rose-light: #F7ECEB;
+            --border: #EBE5DA;
+            --charcoal: #2C2D2B;
+            --muted: #5F615C;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F2EFE9;
+            color: var(--charcoal);
+            line-height: 1.5;
+            padding-bottom: 64px;
+        }
+        .studio-topbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 24px;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 14px;
+            box-shadow: 0 2px 12px rgba(63, 75, 60, 0.06);
+        }
+        .studio-brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .studio-badge {
+            background: var(--rose-light); color: var(--rose);
+            font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.08em; padding: 4px 10px; border-radius: 20px;
+        }
+        .studio-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.35rem; font-weight: 700; color: var(--sage-dark);
+        }
+        .episode-select {
+            font-family: inherit; font-size: 0.82rem; font-weight: 600;
+            color: var(--sage-dark); background: var(--cream);
+            border: 1px solid var(--border); border-radius: 8px;
+            padding: 7px 12px; cursor: pointer;
+        }
+        .studio-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .view-group {
+            display: inline-flex; background: var(--cream);
+            border: 1px solid var(--border); border-radius: 10px; padding: 4px; gap: 4px;
+        }
+        .studio-btn {
+            border: none; background: transparent; color: var(--muted);
+            font-family: inherit; font-size: 0.8rem; font-weight: 600;
+            padding: 7px 12px; border-radius: 7px; cursor: pointer;
+            transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .studio-btn:hover { color: var(--sage-dark); background: rgba(255, 255, 255, 0.7); }
+        .studio-btn.active { background: var(--white); color: var(--sage-dark); box-shadow: 0 2px 6px rgba(63, 75, 60, 0.1); }
+        .action-btn {
+            background: var(--sage-dark); color: var(--white);
+            border: 1px solid var(--sage-dark); font-family: inherit;
+            font-size: 0.8rem; font-weight: 600; padding: 8px 14px;
+            border-radius: 8px; cursor: pointer; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .action-btn:hover { background: #2f3a2d; }
+        .action-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .action-btn.outline { background: var(--white); color: var(--sage-dark); border-color: var(--border); }
+        .action-btn.outline:hover { border-color: var(--sage-dark); background: var(--cream); }
+        .action-btn.rose { background: var(--rose); border-color: var(--rose); color: #fff; }
+        .action-btn.rose:hover { background: #8f5f58; }
+
+        .studio-container { max-width: 1120px; margin: 24px auto 0; padding: 0 20px; }
+
+        /* Automated Send & Draft Control Panel */
+        .send-panel {
+            background: var(--white);
+            border: 1.5px solid #D8E1D6;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 24px rgba(63, 75, 60, 0.06);
+        }
+        .send-panel-head {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+        }
+        .send-panel-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.35rem; font-weight: 700; color: var(--sage-dark);
+        }
+        .send-panel-sub { font-size: 0.8rem; color: var(--muted); }
+        .send-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 14px 18px;
+            margin-bottom: 16px;
+        }
+        .field-group { display: flex; flex-direction: column; gap: 5px; }
+        .field-label {
+            font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.07em; color: var(--sage-dark);
+        }
+        .field-input {
+            width: 100%; padding: 9px 12px; border-radius: 8px;
+            border: 1px solid var(--border); background: var(--cream);
+            font-family: inherit; font-size: 0.86rem; color: var(--charcoal);
+        }
+        .field-input:focus { outline: none; border-color: var(--sage-dark); background: #fff; }
+        .send-actions {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 10px;
+            padding-top: 14px; border-top: 1px solid #F0ECE4;
+        }
+        .send-actions-left, .send-actions-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+        .status-banner {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            line-height: 1.45;
+        }
+        .status-banner.is-visible { display: block; }
+        .status-banner.is-success { background: var(--sage-light); border: 1px solid #C8D8C5; color: var(--sage-dark); }
+        .status-banner.is-error { background: #FDEEEC; border: 1px solid #EBC4BF; color: #8A3A32; }
+        .status-banner a { color: inherit; font-weight: 700; text-decoration: underline; }
+
+        .envelope-card {
+            background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+            padding: 16px 22px; margin-bottom: 22px;
+            box-shadow: 0 4px 16px rgba(63, 75, 60, 0.04);
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 22px;
+        }
+        .env-field { font-size: 0.82rem; }
+        .env-label {
+            font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.07em; color: var(--rose); display: block; margin-bottom: 2px;
+        }
+        .env-value { color: var(--charcoal); font-weight: 500; }
+        .env-value code { background: var(--cream); padding: 2px 6px; border-radius: 4px; font-size: 0.76rem; color: var(--sage-dark); }
+
+        .preview-stage { display: flex; justify-content: center; align-items: flex-start; }
+        .iframe-shell {
+            background: var(--cream); border: 1px solid var(--border); border-radius: 18px;
+            box-shadow: 0 16px 48px rgba(63, 75, 60, 0.12); overflow: hidden;
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1); width: 660px; max-width: 100%;
+        }
+        .iframe-shell.is-mobile { width: 390px; border: 8px solid #2C2D2B; border-radius: 32px; }
+        .iframe-topbar {
+            background: #EAE5DC; padding: 9px 16px; display: flex; align-items: center;
+            justify-content: space-between; font-size: 0.74rem; font-weight: 600;
+            color: var(--muted); border-bottom: 1px solid var(--border);
+        }
+        .dots { display: flex; gap: 6px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background: #D0C9BC; }
+        #email-iframe { width: 100%; height: 1840px; border: 0; display: block; background: var(--cream); }
+
+        .code-panel {
+            display: none; background: var(--white); border: 1px solid var(--border);
+            border-radius: 14px; overflow: hidden; box-shadow: 0 8px 28px rgba(63, 75, 60, 0.07);
+        }
+        .code-panel.is-visible { display: block; }
+        .code-panel-header {
+            background: var(--cream); padding: 14px 20px; border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+        }
+        .code-panel-title { font-weight: 700; font-size: 0.9rem; color: var(--sage-dark); }
+        .code-textarea {
+            width: 100%; min-height: 620px; padding: 20px; border: 0;
+            font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.8rem;
+            line-height: 1.55; color: #232622; background: #FCFBF9; resize: vertical;
+        }
+
+        @media (max-width: 720px) {
+            .send-grid { grid-template-columns: 1fr; }
+            .send-actions { flex-direction: column; align-items: stretch; }
+            .send-actions-left, .send-actions-right { width: 100%; }
+            .send-actions .action-btn { flex: 1; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="studio-topbar">
+        <div class="studio-brand">
+            <span class="studio-badge">Private Campaign Studio</span>
+            <h1 class="studio-title">Strive Podcast Emails</h1>
+            <select id="episode-select" class="episode-select" aria-label="Choose episode campaign">
+                <option value="ep3" selected>Episode 3 — Georgia (Sofa Sessions)</option>
+                <option value="ep2">Episode 2 — Lola (Road Trip Reminiscing)</option>
+            </select>
+        </div>
+
+        <div class="studio-controls">
+            <div class="view-group" role="tablist">
+                <button class="studio-btn active" id="btn-view-desktop" type="button">🖥️ Desktop</button>
+                <button class="studio-btn" id="btn-view-mobile" type="button">📱 Mobile</button>
+                <button class="studio-btn" id="btn-view-html" type="button">💻 HTML</button>
+                <button class="studio-btn" id="btn-view-text" type="button">📄 Text</button>
+            </div>
+            <button class="action-btn outline" id="btn-copy-html" type="button">📋 Copy HTML</button>
+        </div>
+    </header>
+
+    <main class="studio-container">
+        <!-- 1-Click Automated Resend Controls -->
+        <section class="send-panel" aria-label="Resend Automation Controls">
+            <div class="send-panel-head">
+                <div>
+                    <h2 class="send-panel-title">1-Click Send &amp; Resend Broadcast Automation</h2>
+                    <p class="send-panel-sub">Protected by your Campaign Studio passphrase &bull; Connected to Resend Segment <strong>Strive Podcast Subscribers</strong></p>
+                </div>
+            </div>
+
+            <div class="send-grid">
+                <div class="field-group">
+                    <label class="field-label" for="studio-secret">Campaign Studio Passphrase</label>
+                    <input type="password" id="studio-secret" class="field-input" placeholder="Enter your passphrase to unlock sending" autocomplete="off">
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="test-emails">Test Email Recipient(s) — comma separated</label>
+                    <input type="text" id="test-emails" class="field-input" value="abigailstockscoaching@gmail.com" placeholder="e.g. abi@..., your@email.com">
+                </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom: 16px;">
+                <label class="field-label" for="campaign-subject">Email Subject Line</label>
+                <input type="text" id="campaign-subject" class="field-input" value="New on The Strive Podcast: Faith, Healing & Finding Your Strength at 21 (with Georgia)">
+            </div>
+
+            <div class="send-actions">
+                <div class="send-actions-left">
+                    <button class="action-btn" id="btn-send-test" type="button">✉️ Send Test Email</button>
+                    <button class="action-btn outline" id="btn-save-draft" type="button">📝 Save Draft in Resend</button>
+                </div>
+                <div class="send-actions-right">
+                    <button class="action-btn rose" id="btn-send-broadcast" type="button">🚀 Send Live to All Subscribers</button>
+                </div>
+            </div>
+
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Metadata Summary -->
+        <section class="envelope-card" aria-label="Email Metadata">
+            <div class="env-field">
+                <span class="env-label">From / Reply-To</span>
+                <span class="env-value">Abigail Stocks &lt;hello@abigailstocks.com&gt;</span>
+            </div>
+            <div class="env-field">
+                <span class="env-label">Website Highlights CTA</span>
+                <span class="env-value"><code>https://abigailstocks.com/podcast</code></span>
+            </div>
+            <div class="env-field">
+                <span class="env-label">Full Episode Link</span>
+                <span class="env-value" id="meta-secondary-link"><code>https://www.youtube.com/watch?v=74CbYpitdYY</code></span>
+            </div>
+        </section>
+
+        <!-- Visual Preview -->
+        <section class="preview-stage" id="panel-visual">
+            <div class="iframe-shell" id="iframe-shell">
+                <div class="iframe-topbar">
+                    <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                    <span id="viewport-label">Desktop Email Client Preview (600px)</span>
+                    <a id="raw-email-link" href="emails/podcast-episode-3-campaign.html" target="_blank" style="color: var(--rose); text-decoration: none;">Open Raw Email &nearr;</a>
+                </div>
+                <iframe id="email-iframe" title="HTML Email Preview"></iframe>
+            </div>
+        </section>
+
+        <section class="code-panel" id="panel-html">
+            <div class="code-panel-header">
+                <span class="code-panel-title" id="html-panel-title">emails/podcast-episode-3-campaign.html</span>
+                <button class="action-btn" id="btn-copy-html-inner" type="button">📋 Copy HTML Source</button>
+            </div>
+            <textarea id="textarea-html" class="code-textarea" readonly>Loading HTML source...</textarea>
+        </section>
+
+        <section class="code-panel" id="panel-text">
+            <div class="code-panel-header">
+                <span class="code-panel-title" id="text-panel-title">emails/podcast-episode-3-campaign.txt</span>
+                <button class="action-btn" id="btn-copy-text" type="button">📋 Copy Plain Text</button>
+            </div>
+            <textarea id="textarea-text" class="code-textarea" readonly>Loading Plain-Text source...</textarea>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const CAMPAIGNS = {
+                ep3: {
+                    name: 'Strive Podcast Episode 3 — Georgia (Sofa Sessions)',
+                    subject: 'New on The Strive Podcast: Faith, Healing & Finding Your Strength at 21 (with Georgia)',
+                    htmlPath: 'emails/podcast-episode-3-campaign.html',
+                    txtPath: 'emails/podcast-episode-3-campaign.txt',
+                    secondaryUrl: 'https://www.youtube.com/watch?v=74CbYpitdYY'
+                },
+                ep2: {
+                    name: 'Strive Podcast Episode 2 — Lola',
+                    subject: 'New on The Strive Podcast: Being 16 — Lola on Pressure, Comparison & Knowing Your Worth',
+                    htmlPath: 'emails/podcast-episode-2-campaign.html',
+                    txtPath: 'emails/podcast-episode-2-campaign.txt',
+                    secondaryUrl: 'https://abigailstocks.com/podcast'
+                }
+            };
+
+            const episodeSelect = document.getElementById('episode-select');
+            const secretInput = document.getElementById('studio-secret');
+            const testEmailsInput = document.getElementById('test-emails');
+            const subjectInput = document.getElementById('campaign-subject');
+            const statusBanner = document.getElementById('status-banner');
+            const iframe = document.getElementById('email-iframe');
+            const textareaHtml = document.getElementById('textarea-html');
+            const textareaText = document.getElementById('textarea-text');
+            const rawEmailLink = document.getElementById('raw-email-link');
+            const metaSecondary = document.getElementById('meta-secondary-link');
+            const htmlPanelTitle = document.getElementById('html-panel-title');
+            const textPanelTitle = document.getElementById('text-panel-title');
+
+            const btnDesktop = document.getElementById('btn-view-desktop');
+            const btnMobile = document.getElementById('btn-view-mobile');
+            const btnHtml = document.getElementById('btn-view-html');
+            const btnText = document.getElementById('btn-view-text');
+            const panelVisual = document.getElementById('panel-visual');
+            const panelHtml = document.getElementById('panel-html');
+            const panelText = document.getElementById('panel-text');
+            const iframeShell = document.getElementById('iframe-shell');
+            const viewportLabel = document.getElementById('viewport-label');
+            const allTabs = [btnDesktop, btnMobile, btnHtml, btnText];
+
+            const btnSendTest = document.getElementById('btn-send-test');
+            const btnSaveDraft = document.getElementById('btn-save-draft');
+            const btnSendBroadcast = document.getElementById('btn-send-broadcast');
+            const allActionBtns = [btnSendTest, btnSaveDraft, btnSendBroadcast];
+
+            // Remember passphrase only for the current browser tab session
+            const savedSecret = sessionStorage.getItem('strive_studio_secret');
+            if (savedSecret) secretInput.value = savedSecret;
+            secretInput.addEventListener('input', () => {
+                sessionStorage.setItem('strive_studio_secret', secretInput.value.trim());
+            });
+
+            let currentKey = 'ep3';
+            let htmlSource = '';
+            let textSource = '';
+
+            function setStatus(type, htmlMsg) {
+                statusBanner.className = `status-banner is-visible ${type === 'success' ? 'is-success' : 'is-error'}`;
+                statusBanner.innerHTML = htmlMsg;
+            }
+
+            async function loadCampaign(key) {
+                currentKey = key;
+                const cfg = CAMPAIGNS[key];
+                subjectInput.value = cfg.subject;
+                rawEmailLink.href = cfg.htmlPath;
+                htmlPanelTitle.textContent = cfg.htmlPath;
+                textPanelTitle.textContent = cfg.txtPath;
+                metaSecondary.innerHTML = `<code>${cfg.secondaryUrl}</code>`;
+
+                try {
+                    const [htmlRes, txtRes] = await Promise.all([
+                        fetch(cfg.htmlPath),
+                        fetch(cfg.txtPath)
+                    ]);
+                    htmlSource = await htmlRes.text();
+                    textSource = await txtRes.text();
+                    textareaHtml.value = htmlSource;
+                    textareaText.value = textSource;
+                    iframe.srcdoc = htmlSource;
+                } catch (err) {
+                    setStatus('error', 'Could not load campaign files.');
+                }
+            }
+
+            episodeSelect.addEventListener('change', () => loadCampaign(episodeSelect.value));
+
+            function setActiveTab(btn) {
+                allTabs.forEach(b => b.classList.toggle('active', b === btn));
+                panelVisual.style.display = (btn === btnDesktop || btn === btnMobile) ? 'flex' : 'none';
+                panelHtml.classList.toggle('is-visible', btn === btnHtml);
+                panelText.classList.toggle('is-visible', btn === btnText);
+                if (btn === btnDesktop) {
+                    iframeShell.classList.remove('is-mobile');
+                    viewportLabel.textContent = 'Desktop Email Client Preview (600px)';
+                } else if (btn === btnMobile) {
+                    iframeShell.classList.add('is-mobile');
+                    viewportLabel.textContent = 'Mobile Email Client Preview (375px)';
+                }
+            }
+            btnDesktop.addEventListener('click', () => setActiveTab(btnDesktop));
+            btnMobile.addEventListener('click', () => setActiveTab(btnMobile));
+            btnHtml.addEventListener('click', () => setActiveTab(btnHtml));
+            btnText.addEventListener('click', () => setActiveTab(btnText));
+
+            async function triggerCampaign(mode) {
+                const secret = secretInput.value.trim();
+                const subject = subjectInput.value.trim();
+                const cfg = CAMPAIGNS[currentKey];
+
+                if (!secret) {
+                    setStatus('error', 'Please enter your Campaign Studio passphrase first.');
+                    secretInput.focus();
+                    return;
+                }
+                if (!htmlSource) {
+                    setStatus('error', 'Campaign HTML is still loading. Please try again in a moment.');
+                    return;
+                }
+
+                let confirmBroadcast = false;
+                if (mode === 'broadcast') {
+                    const typed = window.prompt(
+                        'LIVE BROADCAST CONFIRMATION\n\nThis will email everyone in "Strive Podcast Subscribers" via Resend.\nMake sure YouTube is set to Public and Episode 3 is live on the website!\n\nType SEND in all caps to proceed:'
+                    );
+                    if (typed !== 'SEND') {
+                        setStatus('error', 'Live broadcast cancelled — nothing was sent.');
+                        return;
+                    }
+                    confirmBroadcast = true;
+                }
+
+                allActionBtns.forEach(b => { b.disabled = true; });
+                setStatus('success', mode === 'test'
+                    ? 'Sending test email via Resend...'
+                    : mode === 'draft'
+                        ? 'Creating Draft broadcast in Resend...'
+                        : 'Sending live broadcast to Strive Podcast Subscribers...');
+
+                try {
+                    const res = await fetch('/api/send-campaign', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            secret,
+                            mode,
+                            name: cfg.name,
+                            subject,
+                            html: htmlSource,
+                            text: textSource,
+                            testEmails: testEmailsInput.value,
+                            confirmBroadcast
+                        })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        setStatus('error', `❌ ${data.error || 'Request failed.'}`);
+                    } else if (data.dashboardUrl) {
+                        setStatus('success', `✅ ${data.message} <a href="${data.dashboardUrl}" target="_blank" rel="noopener">Open in Resend Broadcasts ↗</a>`);
+                    } else {
+                        setStatus('success', `✅ ${data.message}`);
+                    }
+                } catch (err) {
+                    setStatus('error', `❌ Network error: ${err.message}`);
+                } finally {
+                    allActionBtns.forEach(b => { b.disabled = false; });
+                }
+            }
+
+            btnSendTest.addEventListener('click', () => triggerCampaign('test'));
+            btnSaveDraft.addEventListener('click', () => triggerCampaign('draft'));
+            btnSendBroadcast.addEventListener('click', () => triggerCampaign('broadcast'));
+
+            async function copyWithFeedback(btn, content) {
+                if (!content) return;
+                await navigator.clipboard.writeText(content);
+                const orig = btn.innerHTML;
+                btn.innerHTML = '✅ Copied!';
+                setTimeout(() => { btn.innerHTML = orig; }, 2000);
+            }
+            document.getElementById('btn-copy-html').addEventListener('click', (e) => copyWithFeedback(e.currentTarget, htmlSource));
+            document.getElementById('btn-copy-html-inner').addEventListener('click', (e) => copyWithFeedback(e.currentTarget, htmlSource));
+            document.getElementById('btn-copy-text').addEventListener('click', (e) => copyWithFeedback(e.currentTarget, textSource));
+
+            await loadCampaign('ep3');
+        });
+    </script>
+</body>
+</html>

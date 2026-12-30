@@ -19,6 +19,10 @@
       "dest": "/podcast-ep3-preview.html"
     },
     {
+      "src": "/campaign-studio",
+      "dest": "/email-preview-ep3.html"
+    },
+    {
       "src": "/podcast-preview",
       "status": 301,
       "headers": {
