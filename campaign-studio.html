@@ -376,9 +376,10 @@
                 metaSecondary.innerHTML = `<code>${cfg.secondaryUrl}</code>`;
 
                 try {
+                    const bust = `?v=${Date.now()}`;
                     const [htmlRes, txtRes] = await Promise.all([
-                        fetch(cfg.htmlPath),
-                        fetch(cfg.txtPath)
+                        fetch(cfg.htmlPath + bust, { cache: 'no-store' }),
+                        fetch(cfg.txtPath + bust, { cache: 'no-store' })
                     ]);
                     htmlSource = await htmlRes.text();
                     textSource = await txtRes.text();
