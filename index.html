@@ -44,7 +44,7 @@
 
     <!-- Content Security Policy -->
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;">
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;">
 
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
@@ -73,7 +73,7 @@
         rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=2.1">
+    <link rel="stylesheet" href="style.css?v=2.2">
 </head>
 
 <body class="has-announcement">
@@ -128,7 +128,7 @@
                     <div class="hero-actions">
                         <a href="https://calendly.com/hello-abigailstocks/30min" target="_blank" rel="noopener"
                             class="btn btn-primary">Book a Call</a>
-                        <a href="#podcast-preview" class="btn-podcast-hero"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg><span>Listen to the Podcast</span></a>
+                        <a href="podcast.html" class="btn-podcast-hero"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg><span>Listen to the Podcast</span></a>
                     </div>
                     <div class="hero-badges">
                         <div class="hero-badge">
@@ -219,23 +219,26 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Featured Visual Card -->
+                <!-- Right Column: Inline Playable Video Card -->
                 <div class="podcast-cro-visual-card">
-                    <a id="home-podcast-card-link" href="podcast.html?ep=ep3" class="podcast-cro-thumb" aria-label="Listen and watch Episode 3 with Georgia">
-                        <img id="home-podcast-card-img" src="assets/abigail-georgia-sofa-convo.jpg" alt="Abigail Stocks and Georgia recording Episode 3 on the sofa">
-                        <span id="home-podcast-card-badge" class="podcast-cro-thumb-badge">Latest &bull; Episode 3</span>
-                        <span class="podcast-cro-center-play" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"></polygon></svg>
-                        </span>
-                        <div class="podcast-cro-thumb-caption">
-                            <span id="home-podcast-card-caption">Sofa Sessions with Georgia</span>
-                            <span>Watch &amp; Listen &rarr;</span>
-                        </div>
-                    </a>
+                    <div id="home-podcast-video-stage" class="podcast-cro-thumb">
+                        <button id="home-podcast-video-trigger" type="button" class="podcast-cro-video-trigger" aria-label="Play Episode 3 video with Georgia">
+                            <img id="home-podcast-card-img" src="assets/abigail-georgia-sofa-convo.jpg" alt="Abigail Stocks and Georgia recording Episode 3 on the sofa">
+                            <span id="home-podcast-card-badge" class="podcast-cro-thumb-badge">Latest &bull; Episode 3</span>
+                            <span class="podcast-cro-center-play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"></polygon></svg>
+                            </span>
+                            <div class="podcast-cro-thumb-caption">
+                                <span id="home-podcast-card-caption">Sofa Sessions with Georgia</span>
+                                <span>Play Video Here &rarr;</span>
+                            </div>
+                        </button>
+                        <div id="home-podcast-embed-slot" class="podcast-cro-embed-slot" aria-hidden="true"></div>
+                    </div>
                     <div class="podcast-cro-card-footer">
                         <p id="home-podcast-card-quote" class="podcast-cro-card-quote">&ldquo;Honest, real-life conversations about releasing shame, protecting your peace, and showing up one small habit at a time.&rdquo;</p>
                         <div class="podcast-cro-card-links">
-                            <a href="podcast.html">Explore All 3 Episodes &amp; Chapters &rarr;</a>
+                            <a id="home-podcast-chapters-link" href="podcast.html?ep=ep3">Explore All 3 Episodes &amp; Chapters &rarr;</a>
                             <a href="https://www.youtube.com/@AbigailStocks" target="_blank" rel="noopener" class="yt-subtle">YouTube Channel &#8599;</a>
                         </div>
                     </div>
@@ -1063,7 +1066,7 @@
     </div>
 
     <!-- Script -->
-    <script src="script.js?v=1.3"></script>
+    <script src="script.js?v=1.4"></script>
 </body>
 
 </html>

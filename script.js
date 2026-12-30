@@ -826,7 +826,10 @@ https://abigailstocks.com`;
     const homeWaveFill = document.getElementById('home-podcast-wave-fill');
     const homeTrackLabel = document.getElementById('home-podcast-track-label');
     const homeTrackTitle = document.getElementById('home-podcast-track-title');
-    const homeCardLink = document.getElementById('home-podcast-card-link');
+    const homeVideoStage = document.getElementById('home-podcast-video-stage');
+    const homeVideoTrigger = document.getElementById('home-podcast-video-trigger');
+    const homeEmbedSlot = document.getElementById('home-podcast-embed-slot');
+    const homeChaptersLink = document.getElementById('home-podcast-chapters-link');
     const homeCardImg = document.getElementById('home-podcast-card-img');
     const homeCardBadge = document.getElementById('home-podcast-card-badge');
     const homeCardCaption = document.getElementById('home-podcast-card-caption');
@@ -836,6 +839,7 @@ https://abigailstocks.com`;
     const HOME_PODCAST_EPISODES = {
         ep3: {
             audioSrc: 'assets/strive-ep3-highlights.mp3',
+            ytId: '74CbYpitdYY',
             label: 'Sofa Sessions • With Georgia',
             title: 'Ep. 3: Faith, Healing & Finding Your Strength at 21',
             img: 'assets/abigail-georgia-sofa-convo.jpg',
@@ -848,6 +852,7 @@ https://abigailstocks.com`;
         },
         ep2: {
             audioSrc: 'assets/strive-ep2-highlights.mp3',
+            ytId: 'pxFVcqd7Rnc',
             label: 'Road Trip Reminiscing • With Lola',
             title: 'Ep. 2: Being 16 — Pressure, Comparison & Knowing Your Worth',
             img: 'assets/abigail-lola-car-convo.jpg',
@@ -860,6 +865,7 @@ https://abigailstocks.com`;
         },
         ep1: {
             audioSrc: 'assets/strive-preview-episode.mp3',
+            ytId: 'Whpgr8fM2lM',
             label: 'Car Park Convos • With Graeme',
             title: 'Ep. 1: 28 Years of Marriage, Perimenopause & Choosing Each Other',
             img: 'assets/abigail-graham-car-convo.jpg',
@@ -881,8 +887,35 @@ https://abigailstocks.com`;
             homePlayBtn.setAttribute('aria-label', isPlaying ? 'Pause podcast preview' : 'Play podcast preview');
         };
 
+        const resetInlineVideo = () => {
+            if (!homeVideoStage || !homeEmbedSlot) return;
+            homeVideoStage.classList.remove('is-playing');
+            homeEmbedSlot.innerHTML = '';
+            homeEmbedSlot.setAttribute('aria-hidden', 'true');
+        };
+
+        const playInlineVideo = (epKey) => {
+            const ep = HOME_PODCAST_EPISODES[epKey];
+            if (!ep || !homeVideoStage || !homeEmbedSlot) return;
+
+            // Pause inline audio preview so audio & video never overlap
+            if (!homeAudio.paused) {
+                homeAudio.pause();
+                setHomePlayState(false);
+            }
+
+            homeEmbedSlot.innerHTML = `<iframe class="podcast-cro-iframe" src="https://www.youtube-nocookie.com/embed/${ep.ytId}?autoplay=1&rel=0" title="${ep.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+            homeEmbedSlot.setAttribute('aria-hidden', 'false');
+            homeVideoStage.classList.add('is-playing');
+        };
+
+        if (homeVideoTrigger) {
+            homeVideoTrigger.addEventListener('click', () => playInlineVideo(activeHomeEp));
+        }
+
         homePlayBtn.addEventListener('click', () => {
             if (homeAudio.paused) {
+                resetInlineVideo();
                 homeAudio.play().then(() => setHomePlayState(true)).catch(() => {});
             } else {
                 homeAudio.pause();
@@ -918,7 +951,8 @@ https://abigailstocks.com`;
                 const ep = HOME_PODCAST_EPISODES[epKey];
                 if (!ep || epKey === activeHomeEp) return;
 
-                const wasPlaying = !homeAudio.paused;
+                const wasAudioPlaying = !homeAudio.paused;
+                const wasVideoPlaying = homeVideoStage && homeVideoStage.classList.contains('is-playing');
                 activeHomeEp = epKey;
 
                 homeEpTabs.forEach(t => {
@@ -929,10 +963,8 @@ https://abigailstocks.com`;
 
                 if (homeTrackLabel) homeTrackLabel.textContent = ep.label;
                 if (homeTrackTitle) homeTrackTitle.textContent = ep.title;
-                if (homeCardLink) {
-                    homeCardLink.href = ep.href;
-                    homeCardLink.setAttribute('aria-label', `Listen and watch ${ep.title}`);
-                }
+                if (homeVideoTrigger) homeVideoTrigger.setAttribute('aria-label', `Play ${ep.title} video`);
+                if (homeChaptersLink) homeChaptersLink.href = ep.href;
                 if (homeCardImg) {
                     homeCardImg.src = ep.img;
                     homeCardImg.alt = ep.imgAlt;
@@ -947,10 +979,15 @@ https://abigailstocks.com`;
                 homeAudio.load();
                 if (homeWaveFill) homeWaveFill.style.width = '0%';
 
-                if (wasPlaying) {
-                    homeAudio.play().then(() => setHomePlayState(true)).catch(() => setHomePlayState(false));
+                if (wasVideoPlaying) {
+                    playInlineVideo(epKey);
                 } else {
-                    setHomePlayState(false);
+                    resetInlineVideo();
+                    if (wasAudioPlaying) {
+                        homeAudio.play().then(() => setHomePlayState(true)).catch(() => setHomePlayState(false));
+                    } else {
+                        setHomePlayState(false);
+                    }
                 }
             });
         });
