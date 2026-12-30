@@ -29,7 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=2.0">
+    <link rel="stylesheet" href="style.css?v=2.1">
 </head>
 <body>
 
@@ -972,6 +972,12 @@ https://abigailstocks.com`;
             episodeTabButtons.forEach(tab => {
                 tab.addEventListener('click', () => switchEpisode(tab.getAttribute('data-episode')));
             });
+
+            // Support direct episode deep-links (?ep=ep1, ?ep=ep2, ?ep=ep3)
+            const requestedEp = new URLSearchParams(window.location.search).get('ep');
+            if (requestedEp && EPISODES[requestedEp]) {
+                switchEpisode(requestedEp);
+            }
 
             if (audio && playBtn) {
                 audio.addEventListener('loadedmetadata', () => {

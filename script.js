@@ -814,4 +814,188 @@ https://abigailstocks.com`;
             }
         });
     }
+
+    // ==========================================
+    // 7. HOMEPAGE STRIVE PODCAST PLAYER & SUBSCRIBE FORM
+    // ==========================================
+    const homeAudio = document.getElementById('home-podcast-audio');
+    const homePlayBtn = document.getElementById('home-podcast-play-btn');
+    const homePlayIcon = document.getElementById('home-podcast-play-icon');
+    const homePauseIcon = document.getElementById('home-podcast-pause-icon');
+    const homeWave = document.getElementById('home-podcast-wave');
+    const homeWaveFill = document.getElementById('home-podcast-wave-fill');
+    const homeTrackLabel = document.getElementById('home-podcast-track-label');
+    const homeTrackTitle = document.getElementById('home-podcast-track-title');
+    const homeCardLink = document.getElementById('home-podcast-card-link');
+    const homeCardImg = document.getElementById('home-podcast-card-img');
+    const homeCardBadge = document.getElementById('home-podcast-card-badge');
+    const homeCardCaption = document.getElementById('home-podcast-card-caption');
+    const homeCardQuote = document.getElementById('home-podcast-card-quote');
+    const homeEpTabs = document.querySelectorAll('[data-home-ep]');
+
+    const HOME_PODCAST_EPISODES = {
+        ep3: {
+            audioSrc: 'assets/strive-ep3-highlights.mp3',
+            label: 'Sofa Sessions • With Georgia',
+            title: 'Ep. 3: Faith, Healing & Finding Your Strength at 21',
+            img: 'assets/abigail-georgia-sofa-convo.jpg',
+            imgAlt: 'Abigail Stocks and Georgia recording Episode 3 on the sofa',
+            imgPos: 'center 22%',
+            badge: 'Latest • Episode 3',
+            caption: 'Sofa Sessions with Georgia',
+            quote: '“Honest, real-life conversations about releasing shame, protecting your peace, and showing up one small habit at a time.”',
+            href: 'podcast.html?ep=ep3'
+        },
+        ep2: {
+            audioSrc: 'assets/strive-ep2-highlights.mp3',
+            label: 'Road Trip Reminiscing • With Lola',
+            title: 'Ep. 2: Being 16 — Pressure, Comparison & Knowing Your Worth',
+            img: 'assets/abigail-lola-car-convo.jpg',
+            imgAlt: 'Abigail Stocks and Lola recording Episode 2 in the car',
+            imgPos: 'center 20%',
+            badge: 'Episode 2',
+            caption: 'Road Trip Reminiscing with Lola',
+            quote: '“An unfiltered mother-daughter car conversation on social media, rest, friendship, and knowing your worth isn’t something you earn.”',
+            href: 'podcast.html?ep=ep2'
+        },
+        ep1: {
+            audioSrc: 'assets/strive-preview-episode.mp3',
+            label: 'Car Park Convos • With Graeme',
+            title: 'Ep. 1: 28 Years of Marriage, Perimenopause & Choosing Each Other',
+            img: 'assets/abigail-graham-car-convo.jpg',
+            imgAlt: 'Abigail Stocks and Graeme recording Episode 1 in the car park',
+            imgPos: 'center 45%',
+            badge: 'Episode 1',
+            caption: 'Car Park Convos with Graeme',
+            quote: '“Recorded in a rainy car park — twenty-eight years of marriage, emotional safety, humour, and choosing each other through every season.”',
+            href: 'podcast.html?ep=ep1'
+        }
+    };
+
+    if (homeAudio && homePlayBtn) {
+        let activeHomeEp = 'ep3';
+
+        const setHomePlayState = (isPlaying) => {
+            if (homePlayIcon) homePlayIcon.style.display = isPlaying ? 'none' : 'block';
+            if (homePauseIcon) homePauseIcon.style.display = isPlaying ? 'block' : 'none';
+            homePlayBtn.setAttribute('aria-label', isPlaying ? 'Pause podcast preview' : 'Play podcast preview');
+        };
+
+        homePlayBtn.addEventListener('click', () => {
+            if (homeAudio.paused) {
+                homeAudio.play().then(() => setHomePlayState(true)).catch(() => {});
+            } else {
+                homeAudio.pause();
+                setHomePlayState(false);
+            }
+        });
+
+        homeAudio.addEventListener('timeupdate', () => {
+            if (!homeAudio.duration || !homeWaveFill) return;
+            const pct = Math.min(100, Math.max(0, (homeAudio.currentTime / homeAudio.duration) * 100));
+            homeWaveFill.style.width = `${pct}%`;
+            if (homeWave) homeWave.setAttribute('aria-valuenow', String(Math.round(pct)));
+        });
+
+        homeAudio.addEventListener('ended', () => {
+            setHomePlayState(false);
+            if (homeWaveFill) homeWaveFill.style.width = '0%';
+        });
+
+        if (homeWave) {
+            homeWave.addEventListener('click', (e) => {
+                if (!homeAudio.duration) return;
+                const rect = homeWave.getBoundingClientRect();
+                const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                homeAudio.currentTime = ratio * homeAudio.duration;
+                if (homeWaveFill) homeWaveFill.style.width = `${ratio * 100}%`;
+            });
+        }
+
+        homeEpTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const epKey = tab.getAttribute('data-home-ep');
+                const ep = HOME_PODCAST_EPISODES[epKey];
+                if (!ep || epKey === activeHomeEp) return;
+
+                const wasPlaying = !homeAudio.paused;
+                activeHomeEp = epKey;
+
+                homeEpTabs.forEach(t => {
+                    const match = t.getAttribute('data-home-ep') === epKey;
+                    t.classList.toggle('is-active', match);
+                    t.setAttribute('aria-selected', match ? 'true' : 'false');
+                });
+
+                if (homeTrackLabel) homeTrackLabel.textContent = ep.label;
+                if (homeTrackTitle) homeTrackTitle.textContent = ep.title;
+                if (homeCardLink) {
+                    homeCardLink.href = ep.href;
+                    homeCardLink.setAttribute('aria-label', `Listen and watch ${ep.title}`);
+                }
+                if (homeCardImg) {
+                    homeCardImg.src = ep.img;
+                    homeCardImg.alt = ep.imgAlt;
+                    homeCardImg.style.objectPosition = ep.imgPos;
+                }
+                if (homeCardBadge) homeCardBadge.textContent = ep.badge;
+                if (homeCardCaption) homeCardCaption.textContent = ep.caption;
+                if (homeCardQuote) homeCardQuote.textContent = ep.quote;
+
+                homeAudio.pause();
+                homeAudio.src = ep.audioSrc;
+                homeAudio.load();
+                if (homeWaveFill) homeWaveFill.style.width = '0%';
+
+                if (wasPlaying) {
+                    homeAudio.play().then(() => setHomePlayState(true)).catch(() => setHomePlayState(false));
+                } else {
+                    setHomePlayState(false);
+                }
+            });
+        });
+    }
+
+    const homeSubscribeForm = document.getElementById('home-podcast-subscribe-form');
+    const homeSubscribeSuccess = document.getElementById('home-podcast-subscribe-success');
+    if (homeSubscribeForm && homeSubscribeSuccess) {
+        homeSubscribeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const honey = homeSubscribeForm.querySelector('input[name="_honey"]');
+            if (honey && honey.value) return;
+
+            const emailInput = document.getElementById('home-podcast-email');
+            const email = emailInput ? emailInput.value.trim() : '';
+            if (!email) return;
+
+            // 1. Trigger automated welcome email & Resend Contacts + Segment sync
+            fetch('/api/send-email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    type: 'waitlist',
+                    name: '',
+                    email: email
+                })
+            }).catch(err => console.log('Podcast subscribe notice:', err));
+
+            // 2. Backup notification via FormSubmit
+            fetch('https://formsubmit.co/ajax/abigailstockscoaching@gmail.com', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    email: email,
+                    source: 'Homepage Podcast Band',
+                    _subject: 'New Strive Podcast Episode Updates Subscriber',
+                    _cc: 'hello@abigailstocks.com'
+                })
+            }).catch(err => console.log('Backup notification notice:', err));
+
+            homeSubscribeForm.style.display = 'none';
+            homeSubscribeSuccess.classList.add('is-visible');
+        });
+    }
 });
