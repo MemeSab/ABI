@@ -1,41 +1,16 @@
 {
-  "version": 2,
   "cleanUrls": true,
-  "routes": [
+  "redirects": [
     {
-      "src": "/api/(.*)",
-      "dest": "/api/$1"
-    },
+      "source": "/podcast-preview",
+      "destination": "/podcast",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
     {
-      "src": "/",
-      "dest": "/index.html"
-    },
-    {
-      "src": "/podcast",
-      "dest": "/podcast.html"
-    },
-    {
-      "src": "/podcast-ep3-preview",
-      "dest": "/podcast-ep3-preview.html"
-    },
-    {
-      "src": "/campaign-studio",
-      "dest": "/email-preview-ep3.html"
-    },
-    {
-      "src": "/podcast-preview",
-      "status": 301,
-      "headers": {
-        "Location": "/podcast"
-      }
-    },
-    {
-      "src": "/brand-suite",
-      "dest": "/brand-suite.html"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/$1"
+      "source": "/campaign-studio",
+      "destination": "/email-preview-ep3.html"
     }
   ]
 }
