@@ -2634,6 +2634,7 @@ ul {
     display: flex;
     flex-direction: column;
     max-height: 90vh;
+    max-height: 90dvh;
     animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -2655,6 +2656,7 @@ ul {
     padding: 16px 20px;
     background: #21201e;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
 }
 
 .video-modal-heading {
@@ -2797,14 +2799,19 @@ ul {
     display: flex;
     align-items: center;
     justify-content: center;
-    max-height: calc(90vh - 70px);
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .video-modal-player {
     width: 100%;
-    max-height: 72vh;
+    height: auto;
+    max-height: 64vh;
+    max-height: 64dvh;
     display: block;
     background: #000;
+    object-fit: contain;
     outline: none;
 }
 
@@ -3045,7 +3052,8 @@ ul {
     }
 
     .video-modal-player {
-        max-height: 65vh;
+        max-height: 55vh;
+        max-height: 55dvh;
     }
 
     .podcast-quotes-grid {
@@ -3522,9 +3530,10 @@ body.has-announcement .hero-section {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 11px 18px;
+    padding: 12px 18px;
     background: #FAF7F2;
     border-top: 1px solid var(--color-beige);
+    flex-shrink: 0;
 }
 
 .video-modal-yt-footer.is-visible {
