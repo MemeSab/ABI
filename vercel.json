@@ -5,6 +5,11 @@
       "source": "/podcast-preview",
       "destination": "/podcast",
       "permanent": true
+    },
+    {
+      "source": "/podcast-ep3-preview",
+      "destination": "/podcast",
+      "permanent": true
     }
   ]
 }
