@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /campaign-studio
+Disallow: /brand-suite
 
 Sitemap: https://abigailstocks.com/sitemap.xml

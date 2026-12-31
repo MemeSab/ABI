@@ -1,15 +1,65 @@
 // Vercel Serverless Function: /api/send-email
+const ALLOWED_TYPES = new Set(['package', 'resource', 'contact', 'waitlist']);
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function escapeHtml(value) {
+    return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function isAllowedOrigin(req) {
+    const origin = (req.headers.origin || '').toLowerCase();
+    const referer = (req.headers.referer || '').toLowerCase();
+    const host = (req.headers.host || '').toLowerCase();
+    const allowedHosts = new Set([
+        'abigailstocks.com',
+        'www.abigailstocks.com',
+        host
+    ].filter(Boolean));
+
+    const checkUrl = (raw) => {
+        try {
+            const u = new URL(raw);
+            return (
+                (u.protocol === 'https:' || (u.protocol === 'http:' && u.hostname === 'localhost')) &&
+                (allowedHosts.has(u.host) || u.host.endsWith('.vercel.app'))
+            );
+        } catch {
+            return false;
+        }
+    };
+
+    if (origin) return checkUrl(origin);
+    if (referer) return checkUrl(referer);
+    return false;
+}
+
 export default async function handler(req, res) {
+    res.setHeader('Cache-Control', 'no-store');
+
     if (req.method !== 'POST') {
         res.setHeader('Allow', ['POST']);
         return res.status(405).json({ success: false, error: 'Method Not Allowed' });
     }
 
-    try {
-        const { type, name, email, packageName, resourceName, message } = req.body || {};
+    if (!isAllowedOrigin(req)) {
+        return res.status(403).json({ success: false, error: 'Forbidden origin.' });
+    }
 
-        if (!email) {
-            return res.status(400).json({ success: false, error: 'Email address is required.' });
+    try {
+        const { type, name, email, packageName, resourceName } = req.body || {};
+
+        if (!ALLOWED_TYPES.has(type)) {
+            return res.status(400).json({ success: false, error: 'Invalid request type.' });
+        }
+
+        const cleanEmail = String(email || '').replace(/[\r\n]/g, '').trim();
+        if (!cleanEmail || cleanEmail.length > 254 || !EMAIL_REGEX.test(cleanEmail)) {
+            return res.status(400).json({ success: false, error: 'A valid email address is required.' });
         }
 
         const apiKey = process.env.RESEND_API_KEY;
@@ -17,11 +67,13 @@ export default async function handler(req, res) {
             console.error('RESEND_API_KEY environment variable is not configured.');
             return res.status(500).json({
                 success: false,
-                error: 'RESEND_API_KEY is not configured in Vercel environment variables.'
+                error: 'Email service is temporarily unavailable.'
             });
         }
 
-        const clientName = (name || '').trim() || 'there';
+        const cleanName = String(name || '').replace(/[\r\n]/g, '').trim().slice(0, 80);
+        const clientName = cleanName || 'there';
+        const safeClientName = escapeHtml(clientName);
         const senderFrom = process.env.RESEND_FROM || 'Abigail Stocks <hello@abigailstocks.com>';
         const abiEmail = 'abigailstockscoaching@gmail.com';
         const helloEmail = 'hello@abigailstocks.com';
@@ -114,7 +166,7 @@ export default async function handler(req, res) {
 
             if (pkg === 'Initial Coaching Call' || pkg === 'Single Habit Reset') {
                 subject = 'Your Initial Coaching Call Details - Abigail Stocks Coaching';
-                emailTitle = `Hi ${clientName},`;
+                emailTitle = `Hi ${safeClientName},`;
 
                 textContent = `Hi ${clientName},
 
@@ -162,7 +214,7 @@ https://abigailstocks.com`;
 
             } else if (pkg === '6-Week Coaching Programme' || pkg === '6-Session Momentum') {
                 subject = 'Your 6-Week Coaching Programme Details - Abigail Stocks Coaching';
-                emailTitle = `Hi ${clientName},`;
+                emailTitle = `Hi ${safeClientName},`;
 
                 textContent = `Hi ${clientName},
 
@@ -210,7 +262,7 @@ https://abigailstocks.com`;
 
             } else {
                 subject = 'Your 12-Week Coaching Programme Details - Abigail Stocks Coaching';
-                emailTitle = `Hi ${clientName},`;
+                emailTitle = `Hi ${safeClientName},`;
 
                 textContent = `Hi ${clientName},
 
@@ -279,7 +331,7 @@ https://abigailstocks.com`;
             }
 
             subject = `Your Free ${resTitle} - Abigail Stocks Coaching`;
-            emailTitle = `Hi ${clientName},`;
+            emailTitle = `Hi ${safeClientName},`;
 
             textContent = `Hi ${clientName},
 
@@ -310,7 +362,7 @@ https://abigailstocks.com`;
         } else if (type === 'contact') {
             headerTag = 'Message Received';
             subject = 'Thank you for reaching out - Abigail Stocks Coaching';
-            emailTitle = `Hi ${clientName},`;
+            emailTitle = `Hi ${safeClientName},`;
 
             textContent = `Hi ${clientName},
 
@@ -330,7 +382,7 @@ https://abigailstocks.com`;
         } else if (type === 'waitlist') {
             headerTag = 'The Strive Podcast';
             subject = "You're subscribed! - The Strive Podcast with Abigail Stocks";
-            emailTitle = `Hi ${clientName},`;
+            emailTitle = `Hi ${safeClientName},`;
 
             textContent = `Hi ${clientName},
 
@@ -357,7 +409,7 @@ https://abigailstocks.com`;
         const isTestingDomain = senderFrom.includes('resend.dev');
         const resendPayload = {
             from: senderFrom,
-            to: [email],
+            to: [cleanEmail],
             subject: subject,
             text: textContent,
             html: fullHtml
@@ -388,11 +440,11 @@ https://abigailstocks.com`;
         if (type === 'waitlist' || type === 'resource') {
             try {
                 const contactPayload = {
-                    email: email.trim(),
+                    email: cleanEmail,
                     unsubscribed: false
                 };
-                if (name && name.trim()) {
-                    contactPayload.first_name = name.trim();
+                if (cleanName) {
+                    contactPayload.first_name = cleanName;
                 }
                 if (segmentId) {
                     contactPayload.segments = [{ id: segmentId.trim() }];

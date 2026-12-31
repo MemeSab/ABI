@@ -12,10 +12,43 @@ function timingSafeMatch(provided, expected) {
     return crypto.timingSafeEqual(a, b);
 }
 
+function isAllowedOrigin(req) {
+    const origin = (req.headers.origin || '').toLowerCase();
+    const referer = (req.headers.referer || '').toLowerCase();
+    const host = (req.headers.host || '').toLowerCase();
+    const allowedHosts = new Set([
+        'abigailstocks.com',
+        'www.abigailstocks.com',
+        host
+    ].filter(Boolean));
+
+    const checkUrl = (raw) => {
+        try {
+            const u = new URL(raw);
+            return (
+                (u.protocol === 'https:' || (u.protocol === 'http:' && u.hostname === 'localhost')) &&
+                (allowedHosts.has(u.host) || u.host.endsWith('.vercel.app'))
+            );
+        } catch {
+            return false;
+        }
+    };
+
+    if (origin) return checkUrl(origin);
+    if (referer) return checkUrl(referer);
+    return false;
+}
+
 export default async function handler(req, res) {
+    res.setHeader('Cache-Control', 'no-store');
+
     if (req.method !== 'POST') {
         res.setHeader('Allow', ['POST']);
         return res.status(405).json({ success: false, error: 'Method Not Allowed' });
+    }
+
+    if (!isAllowedOrigin(req)) {
+        return res.status(403).json({ success: false, error: 'Forbidden origin.' });
     }
 
     try {
@@ -55,6 +88,11 @@ export default async function handler(req, res) {
             return res.status(400).json({ success: false, error: 'Subject and HTML content are required.' });
         }
 
+        const cleanSubject = String(subject).replace(/[\r\n]/g, '').trim().slice(0, 200);
+        if (!cleanSubject) {
+            return res.status(400).json({ success: false, error: 'A valid subject line is required.' });
+        }
+
         // 1. TEST MODE — send real formatted email to specific test recipient(s)
         if (mode === 'test') {
             const rawList = Array.isArray(testEmails)
@@ -83,7 +121,7 @@ export default async function handler(req, res) {
                     from: senderFrom,
                     to: recipients,
                     reply_to: 'hello@abigailstocks.com',
-                    subject: `[TEST] ${subject}`,
+                    subject: `[TEST] ${cleanSubject}`,
                     html: testHtml,
                     text: testText || undefined
                 })
@@ -119,8 +157,8 @@ export default async function handler(req, res) {
             segment_id: segmentId,
             from: senderFrom,
             reply_to: 'hello@abigailstocks.com',
-            name: (name || subject).slice(0, 120),
-            subject: subject,
+            name: (name || cleanSubject).slice(0, 120),
+            subject: cleanSubject,
             html: broadcastHtml
         };
 
