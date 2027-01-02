@@ -837,17 +837,30 @@ https://abigailstocks.com`;
     const homeEpTabs = document.querySelectorAll('[data-home-ep]');
 
     const HOME_PODCAST_EPISODES = {
-        ep3: {
+        ep3p1: {
+            audioSrc: 'assets/strive-ep3-highlights.mp3',
+            ytId: '3SLdRMX2vkw',
+            label: 'Sofa Sessions • Part 1 with Georgia',
+            title: 'Ep. 3 (Pt. 1): Finding Hope, Poetry & True Peace at 21',
+            img: 'assets/abigail-georgia-sofa-convo.jpg',
+            imgAlt: 'Abigail Stocks and Georgia recording Episode 3 Part 1 on the sofa',
+            imgPos: 'center 22%',
+            badge: 'Latest • Ep. 3 (Part 1)',
+            caption: 'Sofa Sessions • Part 1 with Georgia',
+            quote: '“Finding hope in dark seasons, putting your heart on paper through poetry, and discovering what true peace feels like.”',
+            href: 'podcast.html?ep=ep3'
+        },
+        ep3p2: {
             audioSrc: 'assets/strive-ep3-highlights.mp3',
             ytId: '74CbYpitdYY',
-            label: 'Sofa Sessions • With Georgia',
-            title: 'Ep. 3: Faith, Healing & Finding Your Strength at 21',
+            label: 'Sofa Sessions • Part 2 with Georgia',
+            title: 'Ep. 3 (Pt. 2): Faith, Healing & Finding Your Strength at 21',
             img: 'assets/abigail-georgia-sofa-convo.jpg',
-            imgAlt: 'Abigail Stocks and Georgia recording Episode 3 on the sofa',
+            imgAlt: 'Abigail Stocks and Georgia recording Episode 3 Part 2 on the sofa',
             imgPos: 'center 22%',
-            badge: 'Latest • Episode 3',
-            caption: 'Sofa Sessions with Georgia',
-            quote: '“Honest, real-life conversations about releasing shame, protecting your peace, and showing up one small habit at a time.”',
+            badge: 'Latest • Ep. 3 (Part 2)',
+            caption: 'Sofa Sessions • Part 2 with Georgia',
+            quote: '“Honest, real-life conversations about faith, honouring her late dad, releasing shame, and showing up one small habit at a time.”',
             href: 'podcast.html?ep=ep3'
         },
         ep2: {
@@ -879,7 +892,7 @@ https://abigailstocks.com`;
     };
 
     if (homeAudio && homePlayBtn) {
-        let activeHomeEp = 'ep3';
+        let activeHomeEp = 'ep3p1';
 
         const setHomePlayState = (isPlaying) => {
             if (homePlayIcon) homePlayIcon.style.display = isPlaying ? 'none' : 'block';
